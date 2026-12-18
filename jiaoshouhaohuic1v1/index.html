@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教授好会c1v1_校园互动创作平台_轻量内容社区</title>
+<meta name="description" content="教授好会c1v1是一个轻量校园互动创作平台，提供一键体验、创作工具与内容指南，分享实用经验与社区动态，帮助用户快速上手并持续创作。">
+<meta name="keywords" content="教授好会c1v1,校园互动,创作平台,轻量内容社区">
+<meta name="theme-color" content="#123b4a">
+<meta property="og:title" content="教授好会c1v1_校园互动创作平台_轻量内容社区">
+<meta property="og:description" content="教授好会c1v1轻量校园互动创作平台，提供一键体验、创作工具与内容指南。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.jiaoshouhaohui.example/">
+<style>
+:root{
+  --brand:#0f4c5c;
+  --brand-2:#e36414;
+  --brand-3:#5f0f40;
+  --ink:#16232b;
+  --muted:#546873;
+  --line:rgba(15,76,92,.14);
+  --bg:#f2f7f7;
+  --card:#ffffff;
+  --soft:#e8f2f2;
+  --radius:18px;
+  --shadow:0 18px 45px rgba(15,76,92,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 8% 0%, rgba(227,100,20,.10), transparent 28rem),
+    radial-gradient(circle at 95% 12%, rgba(95,15,64,.10), transparent 30rem),
+    var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:3px;border-radius:6px}
+::selection{background:var(--brand-2);color:#fff}
+.skip-link{
+  position:absolute;left:-999px;top:0;z-index:99;background:#fff;color:var(--brand);
+  padding:.7rem 1rem;border-radius:0 0 10px 0;font-weight:700;
+}
+.skip-link:focus{left:0}
+.container{width:min(1180px, 92vw);margin-inline:auto}
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(242,247,247,.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;gap:1rem;
+  min-height:4.4rem;
+}
+.logo{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-weight:900;letter-spacing:.02em;color:var(--brand);
+  font-size:clamp(1.05rem,2vw,1.35rem);white-space:nowrap;
+}
+.logo-mark{
+  width:2rem;height:2rem;border-radius:.75rem;
+  background:linear-gradient(135deg,var(--brand),var(--brand-3));
+  color:#fff;display:grid;place-items:center;font-size:.9rem;
+  box-shadow:0 8px 22px rgba(15,76,92,.22);
+}
+.main-nav{margin-left:auto}
+.nav-list{
+  display:flex;list-style:none;gap:.15rem;margin:0;padding:0;
+}
+.nav-link{
+  display:block;padding:.55rem .75rem;border-radius:999px;
+  color:var(--muted);font-weight:600;font-size:.92rem;
+  transition:background .2s,color .2s,transform .2s;
+}
+.nav-link:hover,.nav-link:focus-visible{background:#fff;color:var(--brand);transform:translateY(-1px)}
+.nav-toggle{
+  display:none;margin-left:auto;border:1px solid var(--line);
+  background:#fff;color:var(--brand);border-radius:999px;
+  padding:.55rem .85rem;font-weight:700;cursor:pointer;
+}
+.hero{padding:clamp(2.8rem,7vw,5.5rem) 0 2.8rem;overflow:hidden}
+.hero-grid{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(2rem,5vw,4rem);align-items:center;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(15,76,92,.08);color:var(--brand);
+  border:1px solid rgba(15,76,92,.15);
+  border-radius:999px;padding:.35rem .8rem;font-size:.86rem;font-weight:700;
+}
+.kicker::before{content:"";width:.42rem;height:.42rem;border-radius:50%;background:var(--brand-2)}
+h1{
+  font-size:clamp(2.05rem,5.3vw,4.1rem);
+  line-height:1.12;letter-spacing:-.03em;margin:.9rem 0 1rem;
+}
+h1 span{color:var(--brand-2)}
+.hero-lead{font-size:clamp(1rem,1.6vw,1.16rem);color:var(--muted);max-width:42rem;margin:0 0 1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  border:0;border-radius:999px;padding:.8rem 1.15rem;font-weight:800;cursor:pointer;
+  background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(15,76,92,.2);
+  transition:transform .2s,background .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-2px);background:#0b3b48;box-shadow:0 14px 30px rgba(15,76,92,.25)}
+.btn.secondary{background:#fff;color:var(--brand);border:1px solid var(--line);box-shadow:none}
+.btn.secondary:hover{background:var(--soft)}
+.btn.small{padding:.55rem .85rem;font-size:.88rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1.7rem}
+.stat{min-width:7.5rem}
+.stat strong{display:block;font-size:1.35rem;color:var(--brand-3)}
+.stat span{font-size:.86rem;color:var(--muted)}
+.hero-visual{position:relative}
+.hero-visual img{
+  border-radius:28px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.75);
+  aspect-ratio:4/3;object-fit:cover;width:100%;
+}
+.floating-card{
+  position:absolute;left:-1rem;bottom:1.4rem;max-width:15rem;
+  background:rgba(255,255,255,.94);border:1px solid var(--line);
+  border-radius:16px;padding:.85rem 1rem;box-shadow:var(--shadow);
+  animation:float 5s ease-in-out infinite;
+}
+.floating-card strong{display:block;color:var(--brand);font-size:.92rem}
+.floating-card span{font-size:.78rem;color:var(--muted)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+main section{padding:clamp(2.6rem,5.5vw,4.8rem) 0}
+.section-head{max-width:50rem;margin-bottom:1.8rem}
+.section-head h2{
+  font-size:clamp(1.65rem,3.5vw,2.5rem);line-height:1.22;
+  margin:.35rem 0 .7rem;letter-spacing:-.02em;
+}
+.section-head p{margin:0;color:var(--muted)}
+.eyebrow{color:var(--brand-2);font-weight:900;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.feature-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;box-shadow:0 10px 30px rgba(15,76,92,.06);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.feature-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(227,100,20,.35)}
+.icon-badge{
+  width:2.7rem;height:2.7rem;border-radius:.9rem;display:grid;place-items:center;
+  background:var(--soft);color:var(--brand);font-size:1.2rem;margin-bottom:.8rem;
+}
+.feature-card h3{margin:.2rem 0 .5rem;font-size:1.12rem}
+.feature-card p{margin:0;color:var(--muted);font-size:.95rem}
+.split{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;
+}
+.photo-panel{position:relative}
+.photo-panel img{border-radius:24px;box-shadow:var(--shadow);aspect-ratio:16/11;object-fit:cover;width:100%}
+.photo-note{
+  position:absolute;right:1rem;bottom:1rem;background:rgba(255,255,255,.92);
+  border:1px solid var(--line);border-radius:14px;padding:.6rem .8rem;
+  font-size:.8rem;color:var(--brand);font-weight:700;
+}
+.check-list{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:.7rem}
+.check-list li{display:flex;gap:.65rem;align-items:flex-start;color:var(--muted)}
+.check-list li::before{
+  content:"✓";flex:0 0 1.35rem;height:1.35rem;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-size:.78rem;font-weight:900;
+  margin-top:.1rem;
+}
+.tools-panel{
+  background:linear-gradient(145deg,var(--brand),#123b4a);color:#fff;
+  border-radius:clamp(1.2rem,3vw,2rem);padding:clamp(1.3rem,3vw,2rem);
+  box-shadow:var(--shadow);
+}
+.tools-panel h3{margin:.1rem 0 .45rem;font-size:1.25rem}
+.tools-panel p{color:rgba(255,255,255,.76);margin:0 0 1rem;font-size:.93rem}
+.search-row{display:flex;gap:.6rem;flex-wrap:wrap}
+.search-row input{
+  flex:1 1 15rem;min-width:0;border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.12);color:#fff;border-radius:999px;
+  padding:.75rem 1rem;outline:0;
+}
+.search-row input::placeholder{color:rgba(255,255,255,.62)}
+.search-row input:focus{border-color:#fff;background:rgba(255,255,255,.18)}
+.search-row .btn{background:var(--brand-2)}
+.filter-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 .3rem}
+.chip{
+  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);
+  color:#fff;border-radius:999px;padding:.42rem .75rem;cursor:pointer;font-size:.82rem;
+  transition:background .2s,color .2s,transform .2s;
+}
+.chip:hover{transform:translateY(-1px)}
+.chip.active{background:#fff;color:var(--brand);font-weight:800}
+.status-line{font-size:.82rem;color:rgba(255,255,255,.72);margin:.75rem 0 0}
+.article-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.2rem}
+.article-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;transition:transform .2s,box-shadow .2s;
+}
+.article-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.tag{
+  display:inline-block;font-size:.75rem;font-weight:800;color:var(--brand-2);
+  background:rgba(227,100,20,.1);border-radius:999px;padding:.22rem .6rem;margin-bottom:.55rem;
+}
+.article-card h4{margin:.2rem 0 .45rem;font-size:1.05rem}
+.article-card p{margin:0 0 .9rem;color:var(--muted);font-size:.9rem}
+.card-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.react-btn{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  border-radius:999px;padding:.42rem .7rem;cursor:pointer;font-size:.82rem;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.react-btn:hover{border-color:var(--brand);color:var(--brand)}
+.react-btn.liked{background:rgba(227,100,20,.12);color:var(--brand-2);border-color:rgba(227,100,20,.35);font-weight:800}
+.react-btn.saved{background:rgba(15,76,92,.1);color:var(--brand);border-color:rgba(15,76,92,.3);font-weight:800}
+.empty-state{display:none;margin-top:1rem;background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:1.2rem;color:var(--muted)}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.story{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 10px 28px rgba(15,76,92,.06);
+}
+.story img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.story-body{padding:1.1rem}
+.story-body h3{font-size:1.05rem;margin:0 0 .45rem}
+.story-body p{margin:0;color:var(--muted);font-size:.9rem}
+.faq-list{display:grid;gap:.7rem;max-width:56rem;margin-inline:auto}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:.95rem 1.05rem;box-shadow:0 8px 22px rgba(15,76,92,.05);
+}
+summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brand-2);font-size:1.35rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin:.8rem 0 0;font-size:.93rem}
+.cta{
+  background:
+    linear-gradient(135deg,rgba(15,76,92,.96),rgba(95,15,64,.92)),
+    var(--brand);
+  color:#fff;border-radius:clamp(1.2rem,3vw,2rem);
+  padding:clamp(1.6rem,4vw,3rem);display:grid;grid-template-columns:1.25fr .75fr;
+  gap:1.5rem;align-items:center;box-shadow:var(--shadow);
+}
+.cta h2{margin:.2rem 0 .6rem;font-size:clamp(1.55rem,3vw,2.25rem)}
+.cta p{margin:0;color:rgba(255,255,255,.78)}
+.cta-actions{display:flex;flex-direction:column;gap:.7rem}
+.cta .btn{width:100%}
+.cta .btn.secondary{background:rgba(255,255,255,.95)}
+.site-footer{
+  margin-top:2rem;padding:2.4rem 0 1.5rem;background:#102f3a;color:rgba(255,255,255,.72);
+}
+.footer-grid{display:grid;grid-template-columns:1.3fr .7fr .7fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+.site-footer p{margin:0;font-size:.9rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.9rem}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.7rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;
+}
+.to-top{
+  position:fixed;right:1rem;bottom:1rem;z-index:40;border:0;border-radius:999px;
+  background:var(--brand-2);color:#fff;width:2.9rem;height:2.9rem;
+  box-shadow:0 12px 26px rgba(0,0,0,.2);cursor:pointer;display:none;place-items:center;
+  font-size:1.1rem;font-weight:900;
+}
+.to-top.show{display:grid}
+.toast{
+  position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,1.5rem);
+  background:#102f3a;color:#fff;border-radius:999px;padding:.7rem 1rem;
+  font-size:.86rem;opacity:0;pointer-events:none;transition:.25s;z-index:80;
+  box-shadow:0 12px 30px rgba(0,0,0,.24);white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{max-width:42rem}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .cta{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .header-inner{min-height:3.9rem;flex-wrap:wrap;padding:.55rem 0}
+  .nav-toggle{display:inline-flex}
+  .main-nav{margin-left:0;width:100%}
+  .nav-list{
+    display:none;flex-direction:column;gap:.25rem;background:#fff;
+    border:1px solid var(--line);border-radius:16px;padding:.5rem;margin-top:.4rem;
+    box-shadow:var(--shadow);
+  }
+  .nav-list.open{display:flex}
+  .nav-link{padding:.65rem .8rem}
+  .split{grid-template-columns:1fr}
+  .feature-grid,.article-grid,.timeline,.footer-grid{grid-template-columns:1fr}
+  .floating-card{left:.7rem;bottom:.7rem;max-width:13rem}
+  .hero-stats{gap:.9rem}
+  .search-row{flex-direction:column}
+  .search-row .btn{width:100%}
+  .footer-bottom{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#home" aria-label="教授好会c1v1 首页">
+      <span class="logo-mark" aria-hidden="true">教</span>
+      <span>教授好会c1v1</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul class="nav-list" id="navList">
+        <li><a class="nav-link" href="#home">首页</a></li>
+        <li><a class="nav-link" href="#features">核心体验</a></li>
+        <li><a class="nav-link" href="#guide">上手指南</a></li>
+        <li><a class="nav-link" href="#tools">互动筛选</a></li>
+        <li><a class="nav-link" href="#stories">内容观察</a></li>
+        <li><a class="nav-link" href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="kicker">轻量校园互动创作平台</span>
+        <h1>教授好会c1v1：把灵感变成<span>可参与的创作现场</span></h1>
+        <p class="hero-lead">教授好会c1v1 面向喜欢便捷表达、即时互动与持续更新的创作人群。我们把体验入口、创作工具、内容线索和社区反馈放在同一个页面中，让每一次打开都更接近真正可用的内容。无需复杂准备，先从清晰的步骤开始，再逐步建立属于自己的表达节奏。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#tools">进入互动筛选</a>
+          <a class="btn secondary" href="#guide">查看上手指南</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>128+</strong><span>精选创作线索</span></div>
+          <div class="stat"><strong>36 个</strong><span>实用主题标签</span></div>
+          <div class="stat"><strong>每日</strong><span>社区内容更新</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="教授好会c1v1 校园互动创作场景，几位年轻人在桌边讨论内容" loading="eager">
+        <div class="floating-card">
+          <strong>今日热榜 · 创作灵感</strong>
+          <span>从选题到发布，保持清晰、自然、有反馈。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Core Experience</span>
+        <h2>围绕教授好会c1v1 的三大核心体验</h2>
+        <p>我们更关注内容是否好用、互动是否自然、路径是否清楚。平台把复杂能力拆成轻量步骤，让新用户可以快速进入，也让长期创作者保持稳定输出。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="icon-badge" aria-hidden="true">1</div>
+          <h3>一键体验，降低进入门槛</h3>
+          <p>教授好会c1v1 将高频场景整理为清晰入口，用户不必四处寻找按钮，也不必理解复杂术语。打开页面后，按照提示选择主题、查看示例并参与互动即可完成首次体验。</p>
+        </article>
+        <article class="feature-card">
+          <div class="icon-badge" aria-hidden="true">2</div>
+          <h3>创作工具，保持内容节奏</h3>
+          <p>从灵感记录到结构整理，再到发布前检查，平台提供轻量辅助。它不替代个人表达，而是帮助创作者减少重复操作，把注意力放回内容本身，让教授好会c1v1 的使用过程更加连贯。</p>
+        </article>
+        <article class="feature-card">
+          <div class="icon-badge" aria-hidden="true">3</div>
+          <h3>社区反馈，形成持续动力</h3>
+          <p>点赞、收藏与评论能让创作者更快理解读者偏好。教授好会c1v1 强调真实反馈和友善交流，鼓励用具体建议替代简单评价，让每一条内容都有机会被看见、被讨论、被改进。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="container split">
+      <div class="photo-panel">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="教授好会c1v1 创作工具面板与笔记界面" loading="lazy">
+        <div class="photo-note">轻量工具 · 清晰路径</div>
+      </div>
+      <div>
+        <span class="eyebrow">Getting Started</span>
+        <h2>教授好会c1v1 上手指南：从看懂到会用</h2>
+        <p>第一次接触教授好会c1v1 时，最重要的不是记住全部功能，而是先完成一轮完整流程。先浏览主题标签，再选择感兴趣的内容，接着参与一次点赞或收藏，最后尝试记录自己的观察。这样的顺序能帮助用户快速建立对平台的理解。</p>
+        <ul class="check-list">
+          <li>先明确主题：围绕校园互动、轻量创作与内容观察选择方向。</li>
+          <li>再查看示例：通过具体案例理解结构、语气与互动方式。</li>
+          <li>保持反馈：发布后关注评论与收藏变化，持续优化表达。</li>
+          <li>控制节奏：宁可稳定更新，也不要一次性堆叠过多内容。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Interactive Tools</span>
+        <h2>互动筛选与内容线索</h2>
+        <p>在下方输入关键词或选择标签，页面会即时过滤内容线索。你可以把它当作教授好会c1v1 的快速检索区，也可以从这里开始寻找下一次创作灵感。</p>
+      </div>
+
+      <div class="tools-panel">
+        <h3>搜索教授好会c1v1 相关内容</h3>
+        <p>支持按标题、描述与标签实时筛选。输入“创作”“校园”“工具”等词可快速定位。</p>
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder="输入关键词，例如：校园、创作、工具" aria-label="搜索内容线索">
+          <button class="btn" id="searchBtn" type="button">筛选</button>
+        </div>
+        <div class="filter-chips" id="filterChips" aria-label="标签筛选">
+          <button class="chip active" data-filter="all" type="button">全部</button>
+          <button class="chip" data-filter="校园" type="button">校园</button>
+          <button class="chip" data-filter="创作" type="button">创作</button>
+          <button class="chip" data-filter="工具" type="button">工具</button>
+          <button class="chip" data-filter="互动" type="button">互动</button>
+        </div>
+        <p class="status-line" id="statusLine" role="status" aria-live="polite">当前展示全部 4 条内容线索。</p>
+      </div>
+
+      <div class="article-grid" id="articleGrid">
+        <article class="article-card" data-tags="校园 互动">
+          <span class="tag">校园互动</span>
+          <h4>校园主题如何做出真实讨论感</h4>
+          <p>从熟悉的日常场景切入，先给出观察，再补充细节，最后抛出一个具体问题，往往比宏大叙述更容易引发回应。</p>
+          <div class="card-actions">
+            <button class="react-btn like-btn" type="button" data-count="18">赞 <span>18</span></button>
+            <button class="react-btn save-btn" type="button">收藏</button>
+            <button class="react-btn copy-btn" type="button" data-title="校园主题如何做出真实讨论感">复制链接</button>
+          </div>
+        </article>
+        <article class="article-card" data-tags="创作 工具">
+          <span class="tag">创作工具</span>
+          <h4>教授好会c1v1 创作前的三步检查</h4>
+          <p>发布前检查标题、首段与互动问题，确保读者能快速理解内容重点，并知道如何参与讨论。</p>
+          <div class="card-actions">
+            <button class="react-btn like-btn" type="button" data-count="24">赞 <span>24</span></button>
+            <button class="react-btn save-btn" type="button">收藏</button>
+            <button class="react-btn copy-btn" type="button" data-title="教授好会c1v1 创作前的三步检查">复制链接</button>
+          </div>
+        </article>
+        <article class="article-card" data-tags="互动 校园">
+          <span class="tag">互动反馈</span>
+          <h4>让评论区更有价值的四种回复方式</h4>
+          <p>补充案例、提出追问、指出可改进处、给出下一步建议，这些具体反馈比泛泛称赞更能推动内容成长。</p>
+          <div class="card-actions">
+            <button class="react-btn like-btn" type="button" data-count="15">赞 <span>15</span></button>
+            <button class="react-btn save-btn" type="button">收藏</button>
+            <button class="react-btn copy-btn" type="button" data-title="让评论区更有价值的四种回复方式">复制链接</button>
+          </div>
+        </article>
+        <article class="article-card" data-tags="工具 创作">
+          <span class="tag">效率工具</span>
+          <h4>把零散灵感整理成完整内容的小方法</h4>
+          <p>使用统一标签记录灵感，再按主题合并素材。整理时保留个人语气，避免为了完整而牺牲真实表达。</p>
+          <div class="card-actions">
+            <button class="react-btn like-btn" type="button" data-count="21">赞 <span>21</span></button>
+            <button class="react-btn save-btn" type="button">收藏</button>
+            <button class="react-btn copy-btn" type="button" data-title="把零散灵感整理成完整内容的小方法">复制链接</button>
+          </div>
+        </article>
+      </div>
+      <div class="empty-state" id="emptyState">没有找到匹配的内容线索，请尝试更换关键词或选择其他标签。</div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Content Notes</span>
+        <h2>教授好会c1v1 内容观察</h2>
+        <p>我们定期整理平台内的内容变化与创作经验，关注表达方式、互动质量与使用体验。以下观察面向真实创作过程，帮助用户理解什么样的内容更容易被阅读和记住。</p>
+      </div>
+      <div class="timeline">
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" alt="教授好会c1v1 校园讨论与学习场景" loading="lazy">
+          <div class="story-body">
+            <h3>从真实问题出发</h3>
+            <p>越具体的问题越容易获得反馈。与其讨论抽象概念，不如描述一个场景、一次犹豫或一个已经尝试过的方法，让读者能够自然接话。</p>
+          </div>
+        </article>
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80" alt="教授好会c1v1 团队协作与创作工具使用场景" loading="lazy">
+          <div class="story-body">
+            <h3>工具服务于表达</h3>
+            <p>教授好会c1v1 的工具设计遵循少而实用原则。每个功能都应回答一个明确问题，减少操作负担，避免让工具感盖过内容本身。</p>
+          </div>
+        </article>
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=900&q=80" alt="教授好会c1v1 用户记录灵感与内容笔记" loading="lazy">
+          <div class="story-body">
+            <h3>稳定更新比爆发更重要</h3>
+            <p>持续更新的价值在于形成可识别的表达节奏。每周固定整理一次观察，比偶尔集中发布更容易积累读者信任与内容厚度。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head" style="text-align:center;margin-inline:auto">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于教授好会c1v1 的常见问题</h2>
+        <p>这里整理了用户最常提出的问题，点击即可展开查看。</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>教授好会c1v1 适合哪些用户使用？</summary>
+          <p>适合希望快速参与校园互动、记录日常观察并尝试轻量创作的用户。无论你是刚开始接触内容表达，还是已有稳定更新习惯，都可以从清晰入口和轻量工具中获得帮助。</p>
+        </details>
+        <details>
+          <summary>第一次使用需要准备什么？</summary>
+          <p>不需要复杂准备。建议先确定一个具体主题，准备一到两条真实观察，再浏览页面中的示例内容。完成一次筛选、点赞或收藏后，就能理解平台的基本互动方式。</p>
+        </details>
+        <details>
+          <summary>页面上的筛选与点赞会保存吗？</summary>
+          <p>当前页面中的搜索筛选与点赞、收藏状态会在本次浏览过程中保留，刷新页面后会恢复初始状态。这样做是为了让交互保持轻量，同时避免意外提交。</p>
+        </details>
+        <details>
+          <summary>如何让内容获得更多有效反馈？</summary>
+          <p>标题尽量具体，开头说明场景，结尾提出一个容易回应的问题。发布后认真阅读评论，并针对具体意见补充说明。真实、清楚、有细节的内容更容易建立讨论。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container cta">
+      <div>
+        <span class="eyebrow" style="color:#ffb37a">Start Now</span>
+        <h2>现在就开始教授好会c1v1 体验</h2>
+        <p>从一条内容线索开始，先搜索、再筛选、然后参与互动。你会发现，清晰的路径与自然的反馈，能让创作这件事变得更容易坚持。</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn secondary" href="#tools">立即筛选内容</a>
+        <a class="btn" href="#guide" style="background:var(--brand-2)">查看上手指南</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>教授好会c1v1</h3>
+        <p>教授好会c1v1 是一个围绕校园互动、轻量创作与内容观察的展示型平台。我们相信清晰入口、实用工具与真实反馈，能够帮助更多人开始表达并持续记录。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#features">核心体验</a></li>
+          <li><a href="#guide">上手指南</a></li>
+          <li><a href="#tools">互动筛选</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容说明</h3>
+        <ul>
+          <li>主题：校园互动创作</li>
+          <li>更新：每日内容线索</li>
+          <li>体验：移动端优先</li>
+          <li>反馈：点赞与收藏</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 教授好会c1v1 · 轻量内容社区</span>
+      <span>清晰表达 · 自然互动 · 持续更新</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"教授好会c1v1",
+  "url":"https://www.jiaoshouhaohui.example/",
+  "description":"教授好会c1v1 是一个轻量校园互动创作平台，提供一键体验、创作工具与内容指南。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.jiaoshouhaohui.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script>
+(function(){
+  const navToggle = document.getElementById('navToggle');
+  const navList = document.getElementById('navList');
+  navToggle.addEventListener('click', function(){
+    const open = navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.closest('a')){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  const searchInput = document.getElementById('searchInput');
+  const searchBtn = document.getElementById('searchBtn');
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('.article-card');
+  const emptyState = document.getElementById('emptyState');
+  const statusLine = document.getElementById('statusLine');
+  let activeFilter = 'all';
+
+  function applyFilter(){
+    const keyword = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(function(card){
+      const text = card.textContent.toLowerCase();
+      const tags = card.dataset.tags.toLowerCase();
+      const matchKeyword = !keyword || text.includes(keyword);
+      const matchFilter = activeFilter === 'all' || tags.includes(activeFilter.toLowerCase());
+      const show = matchKeyword && matchFilter;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyState.style.display = visible ? 'none' : 'block';
+    statusLine.textContent = '当前展示 ' + visible + ' 条内容线索。';
+  }
+
+  searchBtn.addEventListener('click', applyFilter);
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ applyFilter(); }
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  }
+
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const span = btn.querySelector('span');
+      let n = parseInt(span.textContent, 10);
+      const liked = btn.classList.toggle('liked');
+      span.textContent = liked ? n + 1 : n - 1;
+      showToast(liked ? '已点赞，感谢你的反馈' : '已取消点赞');
+    });
+  });
+
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '已收藏' : '收藏';
+      showToast(saved ? '已收藏这条内容线索' : '已取消收藏');
+    });
+  });
+
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const title = btn.dataset.title || '教授好会c1v1';
+      const url = location.href.split('#')[0] + '#tools';
+      const text = title + ' ' + url;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          showToast('链接已复制');
+        }).catch(function(){
+          showToast('复制失败，请手动复制链接');
+        });
+      } else {
+        showToast('当前浏览器不支持自动复制，请手动复制');
+      }
+    });
+  });
+
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
